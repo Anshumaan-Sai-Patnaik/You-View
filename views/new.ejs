@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body style="font-family: Arial, sans-serif; background: #7f9994; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; transition: background 0.5s ease;">
+    <div id="container">
+        <h2>You</h2>
+        <div id="info">
+            <p><strong id="strong_name">Username:&nbsp;</strong>&nbsp;<%=yourData.username%></p>
+            <p><strong id="strong_name">User ID:&nbsp;</strong>&nbsp;<%=yourData.userID%></p>
+            <div style="margin-top: 15px;">
+                <form method="post" action="http://localhost:3000/home/user/<%=yourData.userID%>" autocomplete="off">
+                    <input type="hidden" name="username" id="username_hidden" value="<%=yourData.username%>">
+                    <strong id="strong_name">&nbsp;Email ID:</strong>
+                    <input name="emailID" id="email_box" placeholder="Write your EmailID" required autocomplete="off" type="email" maxlength="50">
+                    <input type="hidden" name="password" id="password_hidden" value="<%=yourData.password%>">
+                    <strong id="strong_name">&nbsp;About Info:</strong>
+                    <textarea name="about" id="about_box" placeholder="Write about You" maxlength="50" style="height: 80px;"></textarea>
+                    <div id="char_div">
+                        <span id="charCount">0</span>/50
+                    </div>
+                    <div id="button_group">
+                        <button id="save_button">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        const box = document.getElementById('about_box');
+        const counter = document.getElementById('charCount');
+
+        counter.textContent = box.value.length;
+        box.addEventListener('input', () => {
+            counter.textContent = box.value.length;
+        });
+    </script>
+</body>
+</html>

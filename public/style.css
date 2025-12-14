@@ -1,0 +1,514 @@
+body {
+    margin: 5px;
+    font-family: Arial, sans-serif;
+    transition: filter 0.3s ease;
+}
+
+#hamburger {
+    margin-top: 7px;
+    margin-left: 7px;
+    padding: 10px;
+    width: 27px;
+    height: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    transition: opacity 0.3s ease;
+}
+#hamburger span {
+    height: 4px;
+    background: rgb(92, 102, 92);
+    border-radius: 2px;
+}
+#hamburger:hover {
+    background-color: rgba(130, 153, 142, 0.781);
+    border-radius: 50%;
+}
+#hamburger.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: -260px;
+    padding: 20px 20px 20px 20px 5px;
+    box-sizing: border-box;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 2px 0 15px rgba(0,0,0,0.3);
+    color: rgb(64, 56, 56);
+    transition: left 0.3s ease;
+    z-index: 1500;
+}
+#sidebar a {
+    display: block;
+    color: rgb(42, 86, 61);
+    text-decoration: none;
+    margin: 15px 0;
+    font-size: 18px;
+}
+#sidebar.open {
+    left: 0;
+}
+#signin{
+    height: 50px;
+    width: 253px;
+    line-height: 50px;
+    border-radius: 10px;
+    margin: 10px 5px;
+}
+#signinBtn{
+    padding-left: 15px;
+}
+#signin:hover{
+    background-color: #5e7572;
+    color: #b2d8d8;
+}
+#signin:hover a{
+    color: #d1e3e3;;
+}
+#signup{
+    height: 50px;
+    width: 253px;
+    line-height: 50px;
+    border-radius: 10px;
+    margin: 10px 5px;
+}
+#signupBtn{
+    padding-left: 15px;
+}
+#signup:hover{
+    background-color: #5e7572
+}
+#signup:hover a{
+    color: #d1e3e3;
+}
+.close-btn {
+    font-size: 34px;
+    cursor: pointer;
+    color: rgb(16, 67, 29);
+    display: block;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    padding: 5px;
+}
+
+#backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    display: none;
+    z-index: 2500;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+.modal-content {
+    background: rgb(110, 127, 120);
+    color: rgb(200, 219, 216);
+    width: 350px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    animation: pop 0.25s ease;
+}
+.modal-content input {
+    width: 100%;
+    font-size: large;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border: 1px solid rgb(24, 140, 125);
+    border-radius: 5px;
+}
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    background: rgb(21, 56, 42);
+    color: rgb(201, 230, 213);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.modal-content button:hover {
+    background: rgb(0, 0, 0);
+}
+.modal-close {
+    font-size: 30px;
+    float: right;
+    cursor: pointer;
+    color: rgb(0, 0, 0);
+}
+
+@keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#heading{
+    height: 50px;
+    width: 200px;
+    border-style: solid;
+    border-width: 3px;
+    border-radius: 5px;
+    border-color: rgb(90, 90, 90);
+    background-color: rgb(246, 246, 246);
+    margin: 0 auto;
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#heading h1{
+    font-size: 40px;
+    font-family: "Playfair Display", serif;
+}
+
+#margin{
+  border: 0;
+  border-top: 4px double black;
+  margin: 5px;
+}
+
+#heading_content{
+    text-align: center;
+}
+p{
+    font-size: 30px;
+    font-family: "Playfair Display";
+}
+a{
+    color: rgb(212, 212, 212);
+    font-weight: 500;
+}
+#link{
+    font-size: 28px;
+    font-family: "Roboto";
+}
+
+#welcome{
+    padding-top: 10px;
+    margin-top: 0px;
+    margin-bottom: -15px;
+    font-size: 80px;
+    font-style: italic;
+    font-family: Dancing Script, cursive;
+}
+#our_family{
+    font-family: "Quicksand";
+    font-size: 35px;
+}
+
+#color_table {
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: separate;
+    border-spacing: 0 10px; 
+    font-family: Arial, sans-serif;
+}
+#color_table th,
+#color_table td {
+    padding: 14px 18px;
+    border: 2px solid white;
+    color: rgb(208, 216, 214);
+}
+#color_table thead {
+    background: #35423f;
+    color: #ffffff;
+    font-weight: bold;
+}
+#color_table tbody tr {
+    background: #7f9994;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+#color_table tbody tr:nth-child(even) {
+    background: #6d8884;
+}
+#color_table tbody tr:hover {
+    background: #5e7572;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+#color_table {
+    width: 70%;
+    margin: 30px auto;
+    border-collapse: separate;
+    border-spacing: 0 3px;
+    font-family: Arial, sans-serif;
+}
+
+
+#username{
+    font-family: "Nunito", sans-serif;
+    font-size: 30px;
+    font-weight: 300;
+    color: rgb(9, 55, 67);
+}
+#userID{
+    font-family: "Playfair Display";
+    font-size: 20px;
+    font-weight: 200;
+    color: rgb(2, 102, 102);
+}
+#emailID{
+    font-family: "Playfair Display";
+    font-size: 25px;
+    font-weight: 150;
+    color: rgb(2, 102, 102);
+}
+#content{
+    width: 1000px;
+    min-height: 50px;
+    padding: 0px 5px;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 5px;
+    border-color: rgb(154, 154, 154);
+    background-color: rgb(248, 248, 248);
+    overflow: hidden;
+    word-wrap: break-word;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+#about{
+    font-family: "Merriweather", serif;
+    font-weight: 200;
+    font-size: 25px;
+    margin-top: 5px;
+    color: rgb(12, 61, 61);
+}
+#user_data{
+    margin-left: 10px;
+    font-family: "Playwrite NO", cursive;
+    font-weight: 200;
+    font-size: 25px;
+    color: rgb(35, 96, 79);
+}
+
+
+#container {
+    background: white;
+    padding: 30px;
+    width: 450px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-top: 6px solid #0d6c58;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform: translateY(5px);
+}
+#container:hover {
+    transform: translateY(0px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+#container h2 {
+    margin-top: 0;
+    text-align: center;
+    color: #006d6d;
+    transition: color 0.3s ease;
+}
+
+#info p {
+    margin: 10px 0;
+    font-size: 16px;
+    background: #8cb6a84d;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #b0cbb4;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+#info p, #email_box, #about_box {
+    font-family: "Montserrat";
+}
+#email_box{
+  width: 100%;
+  height: 18.4px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #b0cbb4;
+  background: #8cb6a84d;
+  resize: vertical;
+}
+#about_box{
+  width: 100%;
+  height: 150px;
+  margin-top: 8px;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #b0cbb4;
+  background: #8cb6a84d;
+  resize: vertical;
+}
+#info p:hover, #email_box:hover, #about_box:hover {
+    background: #a1c4b795;
+    transform: scale(1.02);
+}
+#email_box, #about_box{
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+#strong_name{
+    font-family: "Playfair Display";
+}
+#char_div{
+    text-align:right;
+    margin-top:5px;
+    font-size:14px;
+    color:#797979;
+}
+
+button {
+    padding: 12px;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+button:hover {
+    transform: scale(1.03);
+}
+#button_group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+#button_group form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+#edit_button {
+    background: #5d7d70;
+    color: white;
+}
+#edit_button:hover {
+    background: #3c615c;
+}
+#delete_button {
+    background: #e53935;
+    color: white;
+}
+#delete_button:hover {
+    background: #c62828;
+}
+#exit_button {
+    background: #5d7d70;
+    color: white;
+}
+#exit_button:hover {
+    background: #3c615c;
+}
+
+#backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    display: none;
+    z-index: 2500;
+}
+#edit_popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+#edit_popup > div {
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+#edit_form label{
+    font-family: "Playfair Display";
+}
+#popup_container{
+    background:#7f9994;
+    color: #eaf3f3;
+    width:420px;
+    padding:20px;
+    border-radius:12px;
+    position:relative;
+    box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+#close_popup{
+    position:absolute;
+    top:10px;
+    right:15px;
+    font-size:22px;
+    cursor:pointer;
+    color:#ffffff;
+}
+
+#edit_username{
+    font-family: "Montserrat";
+    font-size: 17px;
+    width:100%; padding:8px;
+    margin:6px 0 12px 0;
+    border-radius:6px;
+    border:1px solid #b2d8d8;
+}
+#edit_email{
+    font-family: "Montserrat";
+    font-size: 17px;
+    width:100%;
+    padding:8px;
+    margin:6px 0 12px 0;
+    border-radius:6px;
+    border:1px solid #b2d8d8;
+}
+#edit_about{
+    font-family: "Montserrat";
+    font-size: 17px;
+    width:100%; height:80px;
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #b2d8d8;
+    resize:none;
+}
+#save_button{
+    margin-top:15px;
+    font-weight: 600;
+    width:100%;
+    background:#e9e8e8;
+    color:rgb(25, 73, 61);
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+
+#button_group #save_button{
+    background: #5d7d70;
+    color: white;
+}
+#button_group #save_button:hover{
+    background: #3c615c;
+}

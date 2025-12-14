@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body style="font-family: Arial, sans-serif; background: #7f9994; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; transition: background 0.5s ease;">
+    <div id="container">
+        <h2>You</h2>
+        <div id="info">
+            <p><strong id="strong_name">Username:&nbsp;</strong>&nbsp;<%=yourData.username%></p>
+            <p><strong id="strong_name">User ID:&nbsp;</strong>&nbsp;<%=yourData.userID%></p>
+            <p><strong id="strong_name">Email ID:&nbsp;</strong>&nbsp;<%=yourData.emailID%></p>
+            <div style="margin-top: 10px;">
+                <strong id="strong_name">&nbsp;About Info:</strong>
+                <p id="about_box" maxlength="50"><%=yourData.about%></p>
+                <div id="char_div">
+                    <span id="charCount">0</span>/50
+                </div>
+            </div>
+        </div>
+        <div id="button_group">
+            <button id="edit_button">Edit</button>
+            <form method="post" action="http://localhost:3000/home/user/<%=yourData.userID%>?_method=delete"><button id="delete_button">Delete Account</button></form>
+            <form method="post" action="http://localhost:3000/home/user/<%=yourData.userID%>?_method=patch">
+                <input type="hidden" name="new_username" id="new_username_hidden">
+                <input type="hidden" name="old_username" value="<%=yourData.username%>" id="username_hidden">
+                <input type="hidden" name="new_emailID" id="new_emailID_hidden">
+                <input type="hidden" name="old_emailID" value="<%=yourData.emailID%>" id="emailID_hidden">
+                <input type="hidden" name="about" id="about_hidden">
+                <button id="exit_button" type="submit">Exit</button>
+            </form>
+        </div>  
+    </div>
+    <div id="backdrop" class="backdrop"></div>
+    <div id="edit_popup" >
+        <div id="popup_container">
+            <span id="close_popup">&times;</span>
+            <h3 style="text-align:center; color:#f0f1f1;">Edit Details</h3>
+            <form id="edit_form" action="#default" autocomplete="off">
+                <label>Username:</label>
+                <input id="edit_username" type="text" name="username" required>
+                <label>Email:</label>
+                <input id="edit_email" type="email" name="email" autocomplete="off">
+                <label>About:</label>
+                <textarea id="edit_about" maxlength="50" name="about"></textarea>
+                <div style="text-align:right; margin-top:5px; font-size:14px; color:#e8e8e8;">
+                    <span id="editCharCount">0</span>/50
+                </div>
+                <button id="save_button">Save</button>
+            </form>
+        </div>
+    </div> 
+    <script>
+        const name = document.getElementById('strong_name');
+        const box = document.getElementById('about_box');
+        const counter = document.getElementById('charCount');
+        counter.textContent = box.textContent.length;
+        const new_username = document.getElementById("new_username_hidden");
+        const new_emailID = document.getElementById("new_emailID_hidden");
+        const about = document.getElementById("about_hidden");
+        const backdrop = document.getElementById("backdrop");
+        const editBtn = document.getElementById('edit_button');
+        const exitBtn = document.getElementById('exit_button');
+        const editPopup = document.getElementById('edit_popup');
+        const closePopup = document.getElementById('close_popup');
+        const saveBtn = document.getElementById('save_button');
+        const editUsername = document.getElementById('edit_username');
+        const editEmail = document.getElementById('edit_email');
+        const editAbout = document.getElementById('edit_about');
+        const editCharCount = document.getElementById('editCharCount');
+        const pageUsername = document.querySelector('#info p:nth-child(1)');
+        const pageEmail = document.querySelector('#info p:nth-child(3)');
+        editBtn.onclick = () => {
+            editUsername.value = pageUsername.childNodes[1].textContent.trim();
+            editEmail.value = pageEmail.childNodes[1].textContent.trim();
+            editAbout.value = about_box.textContent;
+            editCharCount.textContent = editAbout.value.length;
+            editPopup.style.display = "flex";
+            backdrop.style.display = "block";
+        };
+        editAbout.addEventListener('input', () => {
+            editCharCount.textContent = editAbout.value.length;
+        });
+        closePopup.onclick = () => {
+            editPopup.style.display = "none";
+            backdrop.style.display = "none";
+        };
+        const editForm = document.getElementById('edit_form');
+            editForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+        });
+        saveBtn.onclick = () => {
+            if (!editEmail.checkValidity()) {
+                editEmail.reportValidity();
+                return;
+            }
+            pageUsername.childNodes[1].textContent = " " + editUsername.value;
+            pageEmail.childNodes[1].textContent = " " + editEmail.value;
+            about_box.textContent = editAbout.value;
+            charCount.textContent = about_box.textContent.length;
+            editPopup.style.display = "none";
+            backdrop.style.display = "none";
+        };
+        exitBtn.onclick = () =>{
+            new_username.value = pageUsername.innerText.replace("Username:", "").trim();
+            new_emailID.value = pageEmail.innerText.replace("Email ID:", "").trim();
+            about.value = about_box.textContent;
+        };
+    </script>
+</body>
+</html>

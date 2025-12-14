@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouView</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="hamburger_container">
+        <div id="hamburger" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+        <div class="close-btn" id="closeBtn">&times;</div>
+        <h2 style="margin-top: 30px; padding-left: 15px; padding-bottom: 20px; color: rgb(76, 109, 98);">Menu</h2>
+        <div id="signin"><a href="#" id="signinBtn">Sign In</a></div>
+        <div id="signup"><a href="#" id="signupBtn">Sign Up</a></div>
+    </div>
+    <div id="backdrop" class="backdrop"></div>
+    <div id="signinModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalCloseSignin">&times;</span>
+            <h2>Sign In</h2>
+            <form method="post" action="http://localhost:3000/home/you" autocomplete="off">
+                <label>Username</label>
+                <input name="username" type="text" required autocomplete="off">
+                <label>Password</label>
+                <input name="password" type="password" required autocomplete="new-password">
+                <button type="submit">Sign In</button>
+            </form>
+        </div>
+    </div>
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalCloseSignup">&times;</span>
+            <h2>Sign Up</h2>
+            <form method="post" action="http://localhost:3000/home/new" autocomplete="off">
+                <label>Username</label>
+                <input name="username" type="text" required autocomplete="off">
+                <label>Password</label>
+                <input name="password" type="password" required autocomplete="new-password">
+                <button type="submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="heading">
+        <h1>YouView</h1>
+    </div>
+        <br>
+    <hr id="margin">
+    <div id="heading_content">
+        <h1 id="welcome">Welcome</h1>
+        <p>We're now a Family of <%= usersData.length %> awesome Folks</p>
+    </div>
+
+    <table id="color_table">
+        <thead>
+            <tr>
+                <th>UserID</th>
+                <th>Username</th>
+                <th>Email ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% for (let user of usersData) { %>
+                <tr>
+                    <td><a href="http://localhost:3000/home/user/<%=user.userID%>"><%= user.userID %></a></td>
+                    <td><%= user.username %></td>
+                    <td><%= user.emailID %></td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+    <script src="/script.js"></script>
+</body>
+</html>
